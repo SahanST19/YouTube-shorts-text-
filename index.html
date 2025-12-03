@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Shorts Generator</title>
+</head>
+
+<body class="bg-gray-900 text-white h-screen overflow-hidden flex">
+
+  <!-- Canvas Preview Area -->
+  <div class="flex-1 flex items-center justify-center bg-gray-800 p-8 relative">
+    <div class="relative shadow-2xl border-4 border-gray-700 rounded-lg overflow-hidden"
+      style="height: 90vh; aspect-ratio: 9/16;">
+      <canvas id="editorCanvas" class="w-full h-full object-contain"></canvas>
+    </div>
+  </div>
+
+  <!-- Controls Sidebar -->
+  <div class="w-96 bg-gray-900 border-l border-gray-700 p-6 overflow-y-auto flex flex-col gap-6 shadow-xl z-10">
+    <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">Shorts
+      Generator</h1>
+
+    <!-- Image Upload -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-gray-400">Upload Image</label>
+      <input type="file" id="imageInput" accept="image/*"
+        class="block w-full text-sm text-gray-400
+          file:mr-4 file:py-2 file:px-4
+          file:rounded-full file:border-0
+          file:text-sm file:font-semibold
+          file:bg-purple-600 file:text-white
+          hover:file:bg-purple-700
+          cursor-pointer bg-gray-800 rounded-lg border border-gray-700 focus:outline-none focus:border-purple-500 transition-colors" />
+    </div>
+
+    <!-- Text Input -->
+    <div class="space-y-2">
+      <label class="block text-sm font-medium text-gray-400">Text (Sinhala/English)</label>
+      <textarea id="textInput" rows="4" placeholder="Type here..."
+        class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none resize-none transition-all"></textarea>
+    </div>
+
+    <!-- Font Settings -->
+    <div class="space-y-4 border-t border-gray-700 pt-4">
+      <h3 class="text-lg font-semibold text-gray-300">Typography</h3>
+
+      <!-- Custom Font -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-400">Custom Font (.ttf)</label>
+        <input type="file" id="fontInput" accept=".ttf,.otf" class="block w-full text-sm text-gray-400
+            file:mr-4 file:py-2 file:px-4
+            file:rounded-full file:border-0
+            file:text-sm file:font-semibold
+            file:bg-gray-700 file:text-white
+            hover:file:bg-gray-600
+            cursor-pointer" />
+      </div>
+
+      <!-- Font Size -->
+      <div class="space-y-2">
+        <div class="flex justify-between">
+          <label class="text-sm font-medium text-gray-400">Size</label>
+          <span id="fontSizeVal" class="text-xs text-gray-500">80px</span>
+        </div>
+        <input type="range" id="fontSizeInput" min="20" max="200" value="80"
+          class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-500">
+      </div>
+
+      <!-- Text Color -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-400">Color</label>
+        <div class="flex items-center gap-3">
+          <input type="color" id="colorInput" value="#ffffff"
+            class="h-10 w-10 rounded cursor-pointer border-none bg-transparent">
+          <span class="text-sm text-gray-500 font-mono" id="colorHex">#FFFFFF</span>
+        </div>
+      </div>
+
+      <!-- Alignment -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-400">Alignment</label>
+        <div class="flex bg-gray-800 rounded-lg p-1 border border-gray-700">
+          <button id="alignLeft"
+            class="flex-1 py-1 rounded hover:bg-gray-700 text-gray-400 hover:text-white transition-colors">L</button>
+          <button id="alignCenter" class="flex-1 py-1 rounded bg-gray-700 text-white shadow-sm">C</button>
+          <button id="alignRight"
+            class="flex-1 py-1 rounded hover:bg-gray-700 text-gray-400 hover:text-white transition-colors">R</button>
+        </div>
+      </div>
+
+      <!-- Vertical Position -->
+      <div class="space-y-2">
+        <label class="block text-sm font-medium text-gray-400">Vertical Position</label>
+        <input type="range" id="textYInput" min="0" max="100" value="50"
+          class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-purple-500">
+      </div>
+    </div>
+
+    <!-- Export -->
+    <div class="mt-auto pt-6 border-t border-gray-700">
+      <button id="exportBtn"
+        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform transition hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+        <span>Download PNG</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
